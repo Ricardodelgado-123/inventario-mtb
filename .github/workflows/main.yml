@@ -1,0 +1,24 @@
+name: CI/CD Pipeline MTB
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      JWT_SECRET: secreto_de_prueba_github_actions
+      
+    steps:
+    - uses: actions/checkout@v3
+    - name: Usar Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+    - name: Instalar dependencias del Backend
+      run: npm install
+    - name: Construir aplicación de React
+      run: npm run build
+    - name: Ejecutar pruebas unitarias Jest
+      run: npm test
